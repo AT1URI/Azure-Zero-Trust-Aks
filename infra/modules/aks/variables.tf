@@ -1,0 +1,13 @@
+variable "name_prefix" { type = string }
+variable "location" { type = string }
+variable "resource_group_name" { type = string }
+variable "kubernetes_version" { type = string }
+variable "aks_subnet_id" { type = string }
+variable "enable_private_cluster" { type = bool }
+variable "acr_id" { type = string }
+variable "key_vault_id" { type = string }
+variable "workload_identity_id" { type = string }
+variable "workload_identity_pid" { type = string }
+variable "api_namespace" { type = string }
+variable "api_service_account" { type = string }
+variable "tags" { type = map(string) }

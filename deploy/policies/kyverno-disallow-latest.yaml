@@ -1,0 +1,20 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: disallow-mutable-latest
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["zero-trust-apps"]
+      validate:
+        message: "Mutable :latest tags are prohibited; use immutable SHA/version tags."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest"

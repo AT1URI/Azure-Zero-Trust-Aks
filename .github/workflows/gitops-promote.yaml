@@ -1,0 +1,26 @@
+name: GitOps - Promote Digest Tag to Dev Values
+
+on:
+  workflow_run:
+    workflows: ["CI - Rust Test, Helm Lint, Trivy & Sign"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  update-helm-values:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update dev overlay image tag to tested commit SHA
+        run: |
+          SHA="${{ github.event.workflow_run.head_sha }}"
+          sed -i "s|tag: .*|tag: ${SHA}|g" deploy/overlays/dev-values.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add deploy/overlays/dev-values.yaml
+          git diff --cached --quiet || git commit -m "chore(gitops): promote dev values image tag to ${SHA}"
+          git push

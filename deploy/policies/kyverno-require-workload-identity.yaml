@@ -1,0 +1,22 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-workload-identity-label
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-azure-workload-identity
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["zero-trust-apps"]
+      validate:
+        message: "Pods in zero-trust-apps must enable Azure Workload Identity and disable ServiceAccount token automount."
+        pattern:
+          metadata:
+            labels:
+              azure.workload.identity/use: "true"
+          spec:
+            automountServiceAccountToken: false

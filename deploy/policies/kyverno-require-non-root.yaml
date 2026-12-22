@@ -1,0 +1,26 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-non-root-and-readonly-fs
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: enforce-non-root-container
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["zero-trust-apps"]
+      validate:
+        message: "Containers in zero-trust-apps must run non-root with readOnlyRootFilesystem and drop ALL capabilities."
+        pattern:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+            containers:
+              - securityContext:
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+                  capabilities:
+                    drop: ["ALL"]

@@ -1,0 +1,7 @@
+project_name           = "az-zt-aks"
+environment            = "dev"
+location               = "eastus2"
+kubernetes_version     = "1.31"
+enable_private_cluster = false
+api_namespace          = "zero-trust-apps"
+api_service_account    = "azure-zero-trust-api"

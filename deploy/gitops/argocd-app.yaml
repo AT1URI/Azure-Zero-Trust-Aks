@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: azure-zero-trust-aks-dev
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/AT1URI/azure-zero-trust-aks.git
+    targetRevision: main
+    path: deploy/charts/zero-trust-api
+    helm:
+      valueFiles:
+        - ../../overlays/dev-values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: zero-trust-apps
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
