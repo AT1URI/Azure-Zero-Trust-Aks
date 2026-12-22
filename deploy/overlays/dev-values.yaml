@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: ghcr.io/at1uri/azure-zero-trust-api
-  tag: v1.0.0
+  tag: 8a181f9af0fcbb6104360239f5e2058b177b327e
 
 workloadIdentity:
   enabled: true
